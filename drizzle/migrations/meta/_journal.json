@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1789941323167,
+      "tag": "0000_glam_room_schema",
+      "breakpoints": true
+    }
+  ]
 }

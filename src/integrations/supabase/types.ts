@@ -14,7 +14,336 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      appointments: {
+        Row: {
+          appointment_date: string
+          client_id: string
+          created_at: string
+          deposit: number
+          end_time: string
+          id: string
+          is_demo: boolean
+          notes: string | null
+          owner_id: string
+          price: number
+          remaining: number | null
+          service_id: string | null
+          start_time: string
+          status: Database["public"]["Enums"]["appointment_status"]
+          updated_at: string
+        }
+        Insert: {
+          appointment_date: string
+          client_id: string
+          created_at?: string
+          deposit?: number
+          end_time: string
+          id?: string
+          is_demo?: boolean
+          notes?: string | null
+          owner_id?: string
+          price?: number
+          remaining?: number | null
+          service_id?: string | null
+          start_time: string
+          status?: Database["public"]["Enums"]["appointment_status"]
+          updated_at?: string
+        }
+        Update: {
+          appointment_date?: string
+          client_id?: string
+          created_at?: string
+          deposit?: number
+          end_time?: string
+          id?: string
+          is_demo?: boolean
+          notes?: string | null
+          owner_id?: string
+          price?: number
+          remaining?: number | null
+          service_id?: string | null
+          start_time?: string
+          status?: Database["public"]["Enums"]["appointment_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointments_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointments_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_hours: {
+        Row: {
+          closing_time: string
+          day_of_week: number
+          id: string
+          is_open: boolean
+          opening_time: string
+          owner_id: string
+        }
+        Insert: {
+          closing_time?: string
+          day_of_week: number
+          id?: string
+          is_open?: boolean
+          opening_time?: string
+          owner_id?: string
+        }
+        Update: {
+          closing_time?: string
+          day_of_week?: number
+          id?: string
+          is_open?: boolean
+          opening_time?: string
+          owner_id?: string
+        }
+        Relationships: []
+      }
+      clients: {
+        Row: {
+          created_at: string
+          full_name: string
+          guest_count: number | null
+          id: string
+          is_demo: boolean
+          notes: string | null
+          owner_id: string
+          phone: string | null
+          photo_url: string | null
+          trial_date: string | null
+          type: Database["public"]["Enums"]["client_type"]
+          updated_at: string
+          wedding_date: string | null
+          wedding_location: string | null
+        }
+        Insert: {
+          created_at?: string
+          full_name: string
+          guest_count?: number | null
+          id?: string
+          is_demo?: boolean
+          notes?: string | null
+          owner_id?: string
+          phone?: string | null
+          photo_url?: string | null
+          trial_date?: string | null
+          type?: Database["public"]["Enums"]["client_type"]
+          updated_at?: string
+          wedding_date?: string | null
+          wedding_location?: string | null
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          guest_count?: number | null
+          id?: string
+          is_demo?: boolean
+          notes?: string | null
+          owner_id?: string
+          phone?: string | null
+          photo_url?: string | null
+          trial_date?: string | null
+          type?: Database["public"]["Enums"]["client_type"]
+          updated_at?: string
+          wedding_date?: string | null
+          wedding_location?: string | null
+        }
+        Relationships: []
+      }
+      inspiration_photos: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          image_url: string
+          is_demo: boolean
+          owner_id: string
+          storage_path: string | null
+          title: string | null
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          image_url: string
+          is_demo?: boolean
+          owner_id?: string
+          storage_path?: string | null
+          title?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          image_url?: string
+          is_demo?: boolean
+          owner_id?: string
+          storage_path?: string | null
+          title?: string | null
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount: number
+          appointment_id: string | null
+          client_id: string | null
+          created_at: string
+          id: string
+          is_demo: boolean
+          notes: string | null
+          owner_id: string
+          payment_date: string
+          payment_type: Database["public"]["Enums"]["payment_type"]
+        }
+        Insert: {
+          amount?: number
+          appointment_id?: string | null
+          client_id?: string | null
+          created_at?: string
+          id?: string
+          is_demo?: boolean
+          notes?: string | null
+          owner_id?: string
+          payment_date?: string
+          payment_type?: Database["public"]["Enums"]["payment_type"]
+        }
+        Update: {
+          amount?: number
+          appointment_id?: string | null
+          client_id?: string | null
+          created_at?: string
+          id?: string
+          is_demo?: boolean
+          notes?: string | null
+          owner_id?: string
+          payment_date?: string
+          payment_type?: Database["public"]["Enums"]["payment_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_appointment_id_fkey"
+            columns: ["appointment_id"]
+            isOneToOne: false
+            referencedRelation: "appointments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      salon_settings: {
+        Row: {
+          address: string | null
+          created_at: string
+          id: string
+          instagram: string | null
+          logo_url: string | null
+          owner_id: string
+          phone: string | null
+          reminders_enabled: boolean
+          salon_name: string
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          created_at?: string
+          id?: string
+          instagram?: string | null
+          logo_url?: string | null
+          owner_id?: string
+          phone?: string | null
+          reminders_enabled?: boolean
+          salon_name?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          created_at?: string
+          id?: string
+          instagram?: string | null
+          logo_url?: string | null
+          owner_id?: string
+          phone?: string | null
+          reminders_enabled?: boolean
+          salon_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      services: {
+        Row: {
+          active: boolean
+          created_at: string
+          duration_minutes: number
+          id: string
+          is_demo: boolean
+          name: string
+          owner_id: string
+          price: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          duration_minutes?: number
+          id?: string
+          is_demo?: boolean
+          name: string
+          owner_id?: string
+          price?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          duration_minutes?: number
+          id?: string
+          is_demo?: boolean
+          name?: string
+          owner_id?: string
+          price?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +352,15 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      appointment_status:
+        | "en_attente"
+        | "confirme"
+        | "en_cours"
+        | "termine"
+        | "annule"
+        | "no_show"
+      client_type: "mariee" | "invitee"
+      payment_type: "acompte" | "paiement_complet"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +487,17 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      appointment_status: [
+        "en_attente",
+        "confirme",
+        "en_cours",
+        "termine",
+        "annule",
+        "no_show",
+      ],
+      client_type: ["mariee", "invitee"],
+      payment_type: ["acompte", "paiement_complet"],
+    },
   },
 } as const
