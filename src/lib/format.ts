@@ -28,7 +28,7 @@ export const DAY_LABELS = DAYS_FR;
 export function toDate(value: string | Date): Date {
   if (value instanceof Date) return value;
   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    const [y, m, d] = value.split("-").map(Number);
+    const [y, m, d] = value.split("-").map(Number) as [number, number, number];
     return new Date(y, m - 1, d);
   }
   return new Date(value);
@@ -49,7 +49,7 @@ export function formatDateLong(value: string | Date): string {
 
 export function formatDateShort(value: string | Date): string {
   const d = toDate(value);
-  return `${d.getDate()} ${MONTHS_FR[d.getMonth()].slice(0, 4)}.`;
+  return `${d.getDate()} ${(MONTHS_FR[d.getMonth()] ?? "").slice(0, 4)}.`;
 }
 
 /** "14:00:00" -> "14:00" */
@@ -103,7 +103,7 @@ export function startOfWeek(d: Date): Date {
 }
 
 export function addMinutesToTime(time: string, minutes: number): string {
-  const [h, m] = time.split(":").map(Number);
+  const [h, m] = time.split(":").map(Number) as [number, number];
   const total = h * 60 + m + minutes;
   const hh = Math.floor((total % 1440) / 60);
   const mm = total % 60;
