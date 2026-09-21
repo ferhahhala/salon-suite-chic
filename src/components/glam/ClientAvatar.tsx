@@ -9,7 +9,7 @@ export function ClientAvatar({
   className,
 }: {
   name: string;
-  path?: string | null;
+  path?: string | null | undefined;
   size?: "sm" | "md" | "lg" | "xl";
   className?: string;
 }) {
